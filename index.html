@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Power Electrical · Electricians in KwaDukuza</title>
+<meta name="description" content="Licensed, insured electricians in KwaDukuza. Wiring, repairs, DB boards, lighting, solar and 24/7 emergency callouts. Certificates of compliance provided.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0f17;--ink2:#111826;--panel:#151d2c;--line:rgba(231,214,170,.14);--brass:#d9bd7c;--brass2:#efe0b4;--tx:#f3efe6;--tx2:#a7adb8;--tx3:#6f7785;--wa:#25d366;--pop:#ff6b6b;--electric:#5ee7ff;--serif:'Fraunces',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--tx);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100dvh}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px;width:100%}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+#arc{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+
+/* ===== HERO WITH REALISTIC IMAGE + SUN STRIKE ===== */
+.hero{position:relative;z-index:0;overflow:hidden;min-height:100vh;min-height:100dvh;display:flex;align-items:center;padding:140px 0 80px}
+.hero-bg{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:brightness(.45) saturate(.9);transform:scale(1.05);transition:transform 12s ease-out}
+.hero:hover .hero-bg img{transform:scale(1.12)}
+
+/* Golden sun strike sweeping across the sky */
+.hero-bg:before{content:"";position:absolute;inset:-20%;z-index:2;background:linear-gradient(115deg,transparent 0%,transparent 30%,rgba(255,220,150,.15) 42%,rgba(255,235,180,.55) 48%,rgba(255,245,210,.85) 50%,rgba(255,235,180,.55) 52%,rgba(255,220,150,.15) 58%,transparent 70%,transparent 100%);transform:translateX(-150%) skewX(-12deg);animation:sun-strike 9s ease-in-out infinite;mix-blend-mode:screen;pointer-events:none;filter:blur(2px)}
+@keyframes sun-strike{
+  0%{transform:translateX(-150%) skewX(-12deg);opacity:0}
+  15%{opacity:1}
+  50%{transform:translateX(150%) skewX(-12deg);opacity:1}
+  65%{opacity:0}
+  100%{transform:translateX(150%) skewX(-12deg);opacity:0}
+}
+
+/* Second, wider sunbeam for depth */
+.hero-bg:after{content:"";position:absolute;inset:-20%;z-index:3;background:linear-gradient(115deg,transparent 0%,transparent 38%,rgba(255,210,120,.08) 46%,rgba(255,230,160,.25) 50%,rgba(255,210,120,.08) 54%,transparent 62%,transparent 100%);transform:translateX(-150%) skewX(-12deg);animation:sun-strike-wide 9s ease-in-out infinite;animation-delay:.15s;mix-blend-mode:screen;pointer-events:none;filter:blur(8px)}
+@keyframes sun-strike-wide{
+  0%{transform:translateX(-150%) skewX(-12deg);opacity:0}
+  15%{opacity:.6}
+  50%{transform:translateX(150%) skewX(-12deg);opacity:.6}
+  65%{opacity:0}
+  100%{transform:translateX(150%) skewX(-12deg);opacity:0}
+}
+
+/* Lens flare glow that moves with the beam */
+.hero-flare{position:absolute;top:40%;left:-10%;z-index:4;width:400px;height:400px;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,240,200,.6) 0%,rgba(255,220,150,.3) 20%,rgba(255,200,100,.1) 40%,transparent 70%);border-radius:50%;animation:flare-move 9s ease-in-out infinite;filter:blur(4px)}
+@keyframes flare-move{
+  0%{left:-10%;opacity:0;transform:scale(.5)}
+  15%{opacity:.9}
+  50%{left:90%;opacity:1;transform:scale(1.2)}
+  65%{opacity:0}
+  100%{left:90%;opacity:0;transform:scale(1.2)}
+}
+
+/* Additional small flares (bokeh dots) */
+.hero-flare-dots{position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen;overflow:hidden}
+.hero-flare-dots i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,240,200,.9),transparent 70%);opacity:0;animation:dot-flare 9s ease-in-out infinite}
+.hero-flare-dots i:nth-child(1){width:20px;height:20px;top:30%;animation-delay:.2s}
+.hero-flare-dots i:nth-child(2){width:12px;height:12px;top:55%;animation-delay:.4s}
+.hero-flare-dots i:nth-child(3){width:26px;height:26px;top:65%;animation-delay:.6s}
+.hero-flare-dots i:nth-child(4){width:16px;height:16px;top:42%;animation-delay:.8s}
+.hero-flare-dots i:nth-child(5){width:10px;height:10px;top:48%;animation-delay:1s}
+@keyframes dot-flare{
+  0%,100%{left:-10%;opacity:0}
+  15%{opacity:1}
+  50%{left:90%;opacity:1}
+  65%{opacity:0}
+}
+
+/* Dark gradient overlay for text readability */
+.hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,15,23,.75) 0%,rgba(11,15,23,.55) 40%,rgba(11,15,23,.92) 100%),radial-gradient(ellipse at 50% 80%,rgba(217,189,124,.12),transparent 60%);pointer-events:none}
+.hero-overlay:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,15,23,.85) 0%,transparent 50%,rgba(11,15,23,.6) 100%);pointer-events:none}
+
+/* Floating particles/3D depth */
+.hero-particles{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.hero-particles span{position:absolute;width:3px;height:3px;background:var(--brass);border-radius:50%;opacity:0;animation:float-up 8s ease-in infinite;box-shadow:0 0 8px var(--brass)}
+.hero-particles span:nth-child(1){left:10%;animation-delay:0s;width:2px;height:2px}
+.hero-particles span:nth-child(2){left:25%;animation-delay:1.5s}
+.hero-particles span:nth-child(3){left:40%;animation-delay:3s;width:4px;height:4px}
+.hero-particles span:nth-child(4){left:55%;animation-delay:0.8s}
+.hero-particles span:nth-child(5){left:70%;animation-delay:2.2s;width:2px;height:2px}
+.hero-particles span:nth-child(6){left:85%;animation-delay:4s}
+.hero-particles span:nth-child(7){left:15%;animation-delay:5s;width:4px;height:4px}
+.hero-particles span:nth-child(8){left:60%;animation-delay:3.5s}
+.hero-particles span:nth-child(9){left:90%;animation-delay:1s;width:2px;height:2px}
+.hero-particles span:nth-child(10){left:35%;animation-delay:6s}
+@keyframes float-up{0%{opacity:0;transform:translateY(100vh) scale(.5)}10%{opacity:.8}90%{opacity:.4}100%{opacity:0;transform:translateY(-20vh) scale(1.2)}}
+
+/* 3D glow behind hero content */
+.hero:after{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:900px;height:900px;background:radial-gradient(circle,rgba(217,189,124,.06) 0%,transparent 60%);z-index:-1;pointer-events:none;animation:glow-pulse 6s ease-in-out infinite}
+@keyframes glow-pulse{50%{transform:translate(-50%,-50%) scale(1.15);opacity:.6}}
+
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:72px;align-items:center;width:100%;position:relative;z-index:6}
+.tag{display:inline-flex;align-items:center;gap:10px;color:var(--brass);font-size:.82rem;margin-bottom:26px;animation:pulse-tag 2s ease-in-out infinite;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.tag:before{content:"";width:36px;height:1px;background:var(--brass);flex-shrink:0}
+@keyframes pulse-tag{50%{opacity:.7}}
+h1{font:400 clamp(2.4rem,5.6vw,4.6rem)/1.06 var(--serif);letter-spacing:-.02em;margin-bottom:26px;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+h1 em{font-style:italic;color:var(--brass2);position:relative;display:inline-block}
+h1 em:after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:linear-gradient(90deg,var(--brass),transparent);transform:scaleX(0);transform-origin:left;animation:underline-in 1s .5s ease forwards}
+@keyframes underline-in{to{transform:scaleX(1)}}
+.lead{color:var(--tx2);font-size:1.1rem;max-width:520px;margin-bottom:38px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.acts{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.proof{display:flex;align-items:center;gap:14px;color:var(--tx2);font-size:.88rem}
+.proof b{font:500 1.9rem var(--serif);color:var(--tx)}
+.stars{color:var(--brass);letter-spacing:3px;display:inline-block;transition:.3s}
+.proof:hover .stars{transform:scale(1.05);letter-spacing:5px}
+
+/* quick quote card - 3D lift */
+.qc{background:linear-gradient(160deg,rgba(21,29,44,.92),rgba(17,24,38,.96));border:1px solid var(--line);border-radius:20px;padding:36px;box-shadow:0 40px 80px -30px #000,0 0 0 1px rgba(217,189,124,.08),inset 0 1px 0 rgba(255,255,255,.05);width:100%;position:relative;overflow:hidden;backdrop-filter:blur(12px)}
+.qc:before{content:"";position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,transparent,rgba(217,189,124,.06),transparent,transparent);animation:spin 8s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.qc h2{font:500 1.5rem var(--serif);margin-bottom:6px;position:relative}
+.qc p.s{color:var(--tx2);font-size:.9rem;margin-bottom:22px;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;position:relative}
+.chip{padding:8px 16px;border:1px solid var(--line);border-radius:30px;font-size:.84rem;color:var(--tx2);background:rgba(11,15,23,.4);cursor:pointer;font-family:var(--sans);transition:.2s;min-height:40px;touch-action:manipulation;position:relative;overflow:hidden}
+.chip:hover,.chip.on{border-color:var(--brass);color:var(--ink);background:var(--brass);transform:translateY(-1px)}
+.chip.on{animation:chip-pop .4s ease}
+@keyframes chip-pop{0%{transform:scale(1)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+.qc .btn{width:100%;position:relative}
+.qc .note{font-size:.78rem;color:var(--tx3);text-align:center;margin-top:14px;position:relative}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s;padding:22px 0;padding-top:max(22px,env(safe-area-inset-top))}
+header.s{background:rgba(11,15,23,.88);backdrop-filter:blur(14px);padding:14px 0;border-bottom:1px solid var(--line);padding-top:max(14px,env(safe-area-inset-top))}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font:500 1.15rem var(--serif);letter-spacing:.02em;display:flex;align-items:center;gap:12px;transition:.2s}
+.logo:hover{transform:scale(1.03)}
+.logo i{width:34px;height:34px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;color:var(--brass);font-style:normal;font-size:.95rem;flex-shrink:0;transition:.3s}
+.logo:hover i{transform:rotate(20deg);background:var(--brass);color:var(--ink)}
+.links{display:flex;align-items:center;gap:34px;list-style:none;font-size:.9rem;color:var(--tx2)}
+.links a{position:relative;transition:.2s}
+.links a:not(.pill):after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:var(--brass);transition:.3s}
+.links a:not(.pill):hover:after{width:100%}
+.links a:hover{color:var(--brass2)}
+.pill{border:1px solid var(--brass);color:var(--brass2)!important;padding:9px 22px;border-radius:40px;transition:.25s}
+.pill:hover{background:var(--brass);color:var(--ink)!important}
+.burger{display:none;background:none;border:0;color:var(--brass);font-size:1.6rem;cursor:pointer;padding:8px;line-height:1;transition:.2s}
+.burger:hover{transform:rotate(90deg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 30px;border-radius:40px;font:600 .92rem var(--sans);cursor:pointer;border:1px solid transparent;transition:.25s;min-height:52px;touch-action:manipulation;position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.25),transparent 40%);opacity:0;transition:.3s}
+.btn:hover:after{opacity:1}
+.b1{background:var(--brass);color:var(--ink);box-shadow:0 8px 24px -8px rgba(217,189,124,.5)}.b1:hover{background:var(--brass2);transform:translateY(-2px) scale(1.02);box-shadow:0 12px 32px -8px rgba(217,189,124,.7)}
+.b2{border-color:var(--line);color:var(--tx)}.b2:hover{border-color:var(--brass);color:var(--brass2)}
+.b3{background:var(--wa);color:#06210f;box-shadow:0 8px 24px -8px rgba(37,211,102,.5)}.b3:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 12px 32px -8px rgba(37,211,102,.7)}
+
+/* credentials */
+.cred{border-block:1px solid var(--line);background:rgba(17,24,38,.72);backdrop-filter:blur(8px)}
+.cred .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.cred div{padding:26px 18px;border-right:1px solid var(--line);font-size:.88rem;color:var(--tx2);display:flex;align-items:center;gap:12px;transition:.25s}
+.cred div:hover{background:rgba(217,189,124,.05);color:var(--tx);transform:translateY(-2px)}
+.cred div:last-child{border:0}.cred span{color:var(--brass);font-size:1.1rem;transition:.3s}
+.cred div:hover span{transform:rotate(180deg) scale(1.2)}
+
+/* sections */
+section{padding:110px 0}
+.sh{max-width:620px;margin-bottom:60px}
+h2.t{font:400 clamp(2rem,3.8vw,3rem)/1.15 var(--serif);letter-spacing:-.015em;margin-bottom:16px}
+.sh p{color:var(--tx2)}
+
+/* services list */
+.sv{border-top:1px solid var(--line)}
+.sv a{display:grid;grid-template-columns:70px 1fr 1.3fr 40px;gap:24px;align-items:center;padding:30px 8px;border-bottom:1px solid var(--line);transition:.3s;position:relative}
+.sv a:before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(217,189,124,.1),transparent);transition:.3s}
+.sv a:hover:before{width:100%}
+.sv a:hover{padding-left:22px}
+.sv .n{color:var(--brass);font-size:1.4rem;transition:.3s;display:inline-block}
+.sv a:hover .n{transform:rotate(-15deg) scale(1.2)}
+.sv h3{font:500 1.4rem var(--serif);transition:.3s}
+.sv a:hover h3{color:var(--brass2)}
+.sv p{color:var(--tx2);font-size:.93rem;transition:.3s}
+.sv .ar{color:var(--tx3);transition:.3s}.sv a:hover .ar{color:var(--brass);transform:translateX(6px) scale(1.2)}
+
+/* process */
+.pr{background:rgba(17,24,38,.8)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.step{padding:0 28px 0 0;position:relative;counter-increment:s;transition:.3s}
+.step:hover{transform:translateY(-4px)}
+.step:before{content:counter(s);display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--brass);border-radius:50%;font:500 1.1rem var(--serif);color:var(--brass2);margin-bottom:24px;background:#111826;position:relative;z-index:1;transition:.3s}
+.step:hover:before{background:var(--brass);color:var(--ink);transform:scale(1.1)}
+.step:after{content:"";position:absolute;top:23px;left:46px;right:0;height:1px;background:var(--line)}
+.step:last-child:after{display:none}
+.step h3{font:500 1.2rem var(--serif);margin-bottom:8px}
+.step p{color:var(--tx2);font-size:.9rem}
+
+/* why */
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.pts{display:grid;gap:34px}
+.pts > div{transition:.3s}
+.pts > div:hover{transform:translateX(6px)}
+.pts h3{font:500 1.25rem var(--serif);margin-bottom:6px;display:flex;gap:12px;align-items:baseline}
+.pts h3 span{color:var(--brass);font-size:.9rem;transition:.3s}
+.pts > div:hover h3 span{transform:rotate(180deg) scale(1.2)}
+.pts p{color:var(--tx2);font-size:.94rem;padding-left:28px}
+.rev{border:1px solid var(--line);border-radius:20px;padding:44px;background:linear-gradient(160deg,var(--panel),var(--ink2));position:sticky;top:110px;transition:.3s;overflow:hidden}
+.rev:before{content:"“";position:absolute;top:8px;right:20px;font:400 5rem var(--serif);color:var(--brass);opacity:.15;line-height:1}
+.rev:hover{transform:translateY(-4px);border-color:rgba(217,189,124,.3)}
+.rev q{display:block;font:italic 400 1.35rem/1.55 var(--serif);quotes:none;margin:18px 0 28px}
+.rev .by{color:var(--tx2);font-size:.88rem}
+
+/* faq */
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line);padding:24px 0;transition:.2s}
+details:hover{padding-left:8px}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{font:500 1.15rem var(--serif);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;min-height:44px;align-items:center;touch-action:manipulation;transition:.2s}
+summary:hover{color:var(--brass2)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--brass);font-size:1.4rem;line-height:1;transition:.3s;flex-shrink:0}
+details[open] summary:after{transform:rotate(45deg);color:var(--pop)}
+details p{color:var(--tx2);margin-top:14px;font-size:.95rem;max-width:640px}
+
+/* contact */
+.ct{background:rgba(17,24,38,.8)}
+.cg{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px}
+.cm{display:grid;gap:14px;margin-top:34px}
+.cm a{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;transition:.25s;min-height:64px;position:relative;overflow:hidden}
+.cm a:before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(217,189,124,.08);transition:.3s;z-index:-1}
+.cm a:hover:before{width:100%}
+.cm a:hover{border-color:var(--brass);transform:translateX(4px)}
+.cm small{display:block;color:var(--tx3);font-size:.78rem}
+.cm b{font-weight:600}
+.cm i{font-style:normal;color:var(--brass);font-size:1.2rem;width:26px;text-align:center;flex-shrink:0;transition:.3s}
+.cm a:hover i{transform:scale(1.2) rotate(-10deg)}
+form{display:grid;gap:18px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:8px;font-size:.84rem;color:var(--tx2)}
+input,select,textarea{background:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--tx);font:inherit;font-size:.95rem;transition:.2s;width:100%;min-height:52px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brass);box-shadow:0 0 0 3px rgba(217,189,124,.15)}
+textarea{min-height:110px;resize:vertical}
+.ok{display:none;color:var(--brass2);font-size:.9rem;text-align:center}
+
+/* footer */
+footer{padding:56px 0 100px;border-top:1px solid var(--line);color:var(--tx3);font-size:.85rem;padding-bottom:max(100px,env(safe-area-inset-bottom))}
+.fg{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer a{transition:.2s}
+footer a:hover{color:var(--brass2)}
+
+/* sticky mobile bar + whatsapp */
+.fab{position:fixed;right:24px;bottom:24px;z-index:60;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#06210f;font-size:1.5rem;box-shadow:0 10px 30px rgba(0,0,0,.5);bottom:max(24px,env(safe-area-inset-bottom));transition:.3s;animation:fab-pulse 2s ease-in-out infinite}
+.fab:hover{transform:scale(1.1) rotate(-10deg)}
+@keyframes fab-pulse{0%,100%{box-shadow:0 10px 30px rgba(37,211,102,.4)}50%{box-shadow:0 10px 40px rgba(37,211,102,.7)}}
+.mbar{display:none}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+  .hero-particles{display:none}
+  .hero-bg:before,.hero-bg:after,.hero-flare,.hero-flare-dots i{animation:none;opacity:0}
+  .hero:after{animation:none}
+}
+
+/* ===== MOBILE FIRST IMPROVEMENTS ===== */
+@media(max-width:960px){
+  .hg,.wg,.cg{grid-template-columns:1fr;gap:48px}
+  .rev{position:static}
+  .steps{grid-template-columns:1fr 1fr;gap:40px 0}.step:nth-child(2):after{display:none}
+  .cred .wrap{grid-template-columns:1fr 1fr}.cred div:nth-child(2){border-right:0}.cred div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .sv a{grid-template-columns:44px 1fr 24px}.sv p{display:none}
+  .hero{padding-top:120px;padding-bottom:60px}
+  h1{font-size:clamp(2rem,5vw,3rem)}
+}
+@media(max-width:720px){
+  .links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(11,15,23,.98);flex-direction:column;padding:28px;gap:22px;border-bottom:1px solid var(--line);backdrop-filter:blur(20px)}
+  .links.open{display:flex}.burger{display:block}
+  section{padding:80px 0}.fr{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step:after{display:none}
+  .fab{display:none}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;inset:auto 0 0;z-index:60;background:var(--ink2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .mbar a{padding:16px;text-align:center;font-weight:600;font-size:.92rem;min-height:56px;display:flex;align-items:center;justify-content:center;touch-action:manipulation;transition:.2s}
+  .mbar a:first-child:active{background:rgba(217,189,124,.15)}
+  .mbar a:last-child{background:var(--wa);color:#06210f}
+  .mbar a:last-child:active{background:#1eb857}
+  .wrap{padding:0 20px}.qc{padding:26px}
+  .acts{flex-direction:column;gap:12px}
+  .acts .btn{width:100%}
+  .proof{justify-content:flex-start}
+  .tag{font-size:.75rem}
+  .lead{font-size:1rem;margin-bottom:30px}
+  h1{font-size:clamp(1.9rem,8vw,2.6rem);margin-bottom:20px}
+  .hero{padding:110px 0 60px;min-height:auto}
+  .hero-bg img{filter:brightness(.35) saturate(.9);object-position:center 30%}
+  .hero-overlay{background:linear-gradient(180deg,rgba(11,15,23,.85) 0%,rgba(11,15,23,.7) 40%,rgba(11,15,23,.95) 100%),radial-gradient(ellipse at 50% 80%,rgba(217,189,124,.1),transparent 60%)}
+  .hero-overlay:before{display:none}
+  .qc{margin-top:8px}
+  .qc h2{font-size:1.3rem}
+  .chips{gap:6px}
+  .chip{padding:7px 14px;font-size:.8rem;min-height:38px}
+  .cred .wrap{grid-template-columns:1fr}
+  .cred div{border-right:0!important;border-bottom:1px solid var(--line);padding:16px 18px;font-size:.82rem}
+  .cred div:last-child{border-bottom:0!important}
+  .sv a{padding:22px 4px;gap:14px}
+  .sv h3{font-size:1.2rem}
+  .sv .n{font-size:1.2rem}
+  .sh{margin-bottom:40px}
+  h2.t{font-size:clamp(1.7rem,6vw,2.4rem)}
+  .step{padding-right:0}
+  .step:before{width:40px;height:40px;font-size:1rem;margin-bottom:18px}
+  .step h3{font-size:1.1rem}
+  .rev{padding:30px 24px}
+  .rev q{font-size:1.15rem}
+  .cg{gap:40px}
+  .cm a{padding:16px}
+  footer{padding:40px 0 calc(90px + env(safe-area-inset-bottom))}
+  .fg{flex-direction:column;gap:12px;align-items:flex-start;font-size:.8rem}
+  input,select,textarea{font-size:16px}
+  .qc .btn{padding:16px 20px}
+  .chip{-webkit-user-select:none;user-select:none}
+  .pts > div:hover{transform:none}
+  .sv a:hover{padding-left:4px}
+  .cm a:hover{transform:none}
+  .cred div:hover{transform:none}
+  .hero-particles span{width:2px;height:2px}
+  .hero-flare{width:200px;height:200px}
+}
+@media(max-width:400px){
+  .wrap{padding:0 16px}
+  .qc{padding:20px}
+  h1{font-size:1.8rem}
+  .btn{padding:14px 20px;font-size:.85rem;min-height:50px}
+  .logo{font-size:1rem}
+  .logo i{width:30px;height:30px;font-size:.85rem}
+  .tag:before{width:24px}
+  .chip{padding:6px 12px;font-size:.75rem}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .hero{min-height:auto;padding:100px 0 40px}
+  .hg{gap:30px}
+  h1{font-size:2rem}
+  .lead{margin-bottom:20px}
+  .acts{margin-bottom:24px}
+}
+@media(hover:none){
+  .sv a:hover{padding-left:4px;background:none}
+  .cm a:hover{transform:none}
+  .b1:hover,.b3:hover{transform:none}
+  .pill:hover{box-shadow:none}
+  .fab:hover{transform:none}
+  .step:hover{transform:none}
+}
+.btn:active,.chip:active,.cm a:active{transform:scale(.97)!important}
+</style>
+</head>
+<body>
+
+<canvas id="arc" aria-hidden="true"></canvas>
+<header id="hd"><div class="wrap nav">
+  <a href="#" class="logo"><i>⚡</i>Power Electrical</a>
+  <ul class="links" id="lk">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">How it works</a></li>
+    <li><a href="#why">Why us</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact" class="pill">Get a free quote</a></li>
+  </ul>
+  <button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main>
+<section class="hero">
+  <!-- REALISTIC PHOTOGRAPHIC BACKGROUND -->
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?q=85&w=2000&auto=format&fit=crop" 
+         alt="Electrical transmission towers against a dramatic dusk sky" 
+         loading="eager" 
+         fetchpriority="high"
+         width="2000" height="1333">
+  </div>
+  <!-- Dark gradient for text readability -->
+  <div class="hero-overlay"></div>
+  <!-- Lens flare glow -->
+  <div class="hero-flare" aria-hidden="true"></div>
+  <!-- Bokeh flare dots -->
+  <div class="hero-flare-dots" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <!-- Floating golden particles for 3D depth -->
+  <div class="hero-particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+<div class="wrap hg">
+  <div>
+    <div class="tag">Licensed &amp; insured · KwaDukuza</div>
+    <h1>Electrical work done <em>properly</em>, from the first call to the certificate.</h1>
+    <p class="lead">Installations, repairs and upgrades for homes and businesses across KwaDukuza. Clear quotes up front, tidy workmanship, and a compliance certificate every time.</p>
+    <div class="acts">
+      <a href="tel:0747585244" class="btn b1">Call 074 758 5244</a>
+      <a href="https://wa.me/27747585244" target="_blank" rel="noopener" class="btn b3">WhatsApp us</a>
+    </div>
+    <div class="proof"><b>5.0</b><div><div class="stars">★★★★★</div>9 Google reviews</div></div>
+  </div>
+
+  <div class="qc rv">
+    <h2>Tell us what you need</h2>
+    <p class="s">Pick a service and we’ll open WhatsApp with your request ready to send.</p>
+    <div class="chips" id="chips">
+      <button class="chip" type="button">Power is out</button>
+      <button class="chip" type="button">Breaker keeps tripping</button>
+      <button class="chip" type="button">New plugs or lights</button>
+      <button class="chip" type="button">Certificate of compliance</button>
+      <button class="chip" type="button">Solar or backup power</button>
+      <button class="chip" type="button">Something else</button>
+    </div>
+    <button class="btn b1" id="qgo" type="button">Send on WhatsApp</button>
+    <p class="note">Emergency? Call us directly on 074 758 5244.</p>
+  </div>
+</div></section>
+
+<div class="cred"><div class="wrap">
+  <div><span>✦</span>Licensed electricians</div>
+  <div><span>✦</span>Fully insured</div>
+  <div><span>✦</span>24/7 emergency callouts</div>
+  <div><span>✦</span>Certificates of compliance</div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="sh rv"><h2 class="t">What we do</h2><p>Residential and commercial electrical work, built to SANS standards.</p></div>
+  <div class="sv rv">
+    <a href="#contact" data-svc="Residential Wiring"><span class="n">⌂</span><h3>Residential wiring</h3><p>New installations, rewiring and upgrades for family homes, flats and renovations.</p><span class="ar">→</span></a>
+    <a href="#contact" data-svc="Commercial Electrical"><span class="n">▤</span><h3>Commercial electrical</h3><p>Shop and office fit-outs, industrial work and maintenance contracts.</p><span class="ar">→</span></a>
+    <a href="#contact" data-svc="Maintenance & Repairs"><span class="n">✎</span><h3>Repairs &amp; fault finding</h3><p>Power failures, tripping breakers and faulty circuits, diagnosed and fixed.</p><span class="ar">→</span></a>
+    <a href="#contact" data-svc="Lighting Installation"><span class="n">☼</span><h3>Lighting</h3><p>Indoor and outdoor lighting, LED upgrades and security lighting.</p><span class="ar">→</span></a>
+    <a href="#contact" data-svc="DB Board & Surge Protection"><span class="n">▦</span><h3>DB boards &amp; surge protection</h3><p>Board upgrades, earth leakage testing, surge protection and compliance certificates.</p><span class="ar">→</span></a>
+    <a href="#contact" data-svc="Solar & Backup Power"><span class="n">◐</span><h3>Solar &amp; backup power</h3><p>Solar panels, inverters and batteries to keep you running through outages.</p><span class="ar">→</span></a>
+  </div>
+</div></section>
+
+<section class="pr" id="process"><div class="wrap">
+  <div class="sh rv"><h2 class="t">How it works</h2><p>No guesswork. You know what happens next at every stage.</p></div>
+  <div class="steps rv">
+    <div class="step"><h3>You get in touch</h3><p>Call, WhatsApp or send the form. Photos of the problem help.</p></div>
+    <div class="step"><h3>We quote clearly</h3><p>A written quote before any work starts, with no hidden extras.</p></div>
+    <div class="step"><h3>We do the work</h3><p>Neat, safe installation, and we clean up when we’re done.</p></div>
+    <div class="step"><h3>You get your certificate</h3><p>Certificate of compliance and our workmanship guarantee.</p></div>
+  </div>
+</div></section>
+
+<section id="why"><div class="wrap wg">
+  <div>
+    <div class="sh rv" style="margin-bottom:44px"><h2 class="t">Why KwaDukuza calls us</h2><p>We’re local, and our reputation depends on getting it right.</p></div>
+    <div class="pts">
+      <div class="rv"><h3><span>✦</span>Certified and compliant</h3><p>All work follows SANS standards, with certificates of compliance provided.</p></div>
+      <div class="rv"><h3><span>✦</span>Honest pricing</h3><p>You get a clear quote before we begin. No surprises on the invoice.</p></div>
+      <div class="rv"><h3><span>✦</span>Fast response</h3><p>For emergencies, call or WhatsApp and we’ll get to you as quickly as we can.</p></div>
+      <div class="rv"><h3><span>✦</span>Workmanship guarantee</h3><p>If something isn’t right, we come back and make it right.</p></div>
+    </div>
+  </div>
+  <div class="rev rv">
+    <div class="stars">★★★★★</div>
+    <q>Professional, punctual and the work was immaculate. Highly recommended for any electrical project in KwaDukuza.</q>
+    <div class="by">Google review · rated 5.0 from 9 reviews</div>
+  </div>
+</div></section>
+
+<section class="pr" id="faq"><div class="wrap">
+  <div class="sh rv"><h2 class="t">Common questions</h2></div>
+  <div class="faq rv">
+    <details><summary>Do you offer emergency callouts?</summary><p>Yes. Call 074 758 5244 for anything urgent, such as a power failure, burning smell or sparking socket. If you smell burning, switch off at the main board if it’s safe to do so.</p></details>
+    <details><summary>Will I get a quote before work starts?</summary><p>Yes. We quote first, so you know the cost before we begin.</p></details>
+    <details><summary>Do I get a certificate of compliance?</summary><p>Yes. Compliance certificates are provided for qualifying work, and you’ll need one for insurance claims and when selling your property.</p></details>
+    <details><summary>Which areas do you cover?</summary><p>We’re based at 8 Jacaranda Street, KwaDukuza, and serve the surrounding area. Ask us if you’re further out.</p></details>
+    <details><summary>Can you help with solar and backup power?</summary><p>Yes. We install solar panels, inverters and battery backup. Tell us what you want to power during load-shedding and we’ll advise.</p></details>
+  </div>
+</div></section>
+
+<section class="ct" id="contact"><div class="wrap cg">
+  <div>
+    <h2 class="t rv">Let’s get your power sorted</h2>
+    <p class="rv" style="color:var(--tx2)">Tell us about the job and we’ll come back with a free quote.</p>
+    <div class="cm">
+      <a href="tel:0747585244"><i>✆</i><div><small>Call</small><b>074 758 5244</b></div></a>
+      <a href="https://wa.me/27747585244" target="_blank" rel="noopener"><i>✉</i><div><small>WhatsApp</small><b>Chat with us</b></div></a>
+      <a href="https://maps.google.com/?q=8+Jacaranda+St,+KwaDukuza,+4450" target="_blank" rel="noopener"><i>⌖</i><div><small>Visit</small><b>8 Jacaranda St, KwaDukuza, 4450</b></div></a>
+    </div>
+  </div>
+  <form id="cf">
+    <div class="fr">
+      <label>Your name<input id="nm" required autocomplete="name"></label>
+      <label>Phone number<input id="ph" type="tel" required autocomplete="tel"></label>
+    </div>
+    <label>Service needed
+      <select id="sv" required>
+        <option value="" disabled selected>Select a service</option>
+        <option>Residential Wiring</option><option>Commercial Electrical</option><option>Maintenance & Repairs</option>
+        <option>Lighting Installation</option><option>DB Board & Surge Protection</option><option>Solar & Backup Power</option>
+        <option>Emergency Callout</option><option>Other</option>
+      </select>
+    </label>
+    <label>Tell us about the job<textarea id="ms"></textarea></label>
+    <button class="btn b1" type="submit">Send enquiry on WhatsApp</button>
+    <p class="ok" id="ok">Thank you. WhatsApp should have opened with your enquiry.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap fg">
+  <div>© 2026 Power Electrical · 8 Jacaranda St, KwaDukuza, 4450</div>
+  <div><a href="tel:0747585244">074 758 5244</a> &nbsp;·&nbsp; <a href="https://wa.me/27747585244" target="_blank" rel="noopener">WhatsApp</a></div>
+</div></footer>
+
+<a class="fab" href="https://wa.me/27747585244" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✉</a>
+<div class="mbar"><a href="tel:0747585244">Call</a><a href="https://wa.me/27747585244" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+const hd=document.getElementById('hd'),lk=document.getElementById('lk'),bg=document.getElementById('bg');
+addEventListener('scroll',()=>hd.classList.toggle('s',scrollY>40),{passive:true});
+bg.onclick=()=>{const open=lk.classList.toggle('open');bg.setAttribute('aria-expanded',open);bg.textContent=open?'✕':'☰';};
+lk.querySelectorAll('a').forEach(a=>a.onclick=()=>{lk.classList.remove('open');bg.setAttribute('aria-expanded','false');bg.textContent='☰';});
+
+// magnetic buttons - follow cursor
+document.querySelectorAll('.btn').forEach(b=>{
+  b.addEventListener('mousemove',e=>{
+    const r=b.getBoundingClientRect();
+    b.style.setProperty('--mx',(e.clientX-r.left)+'px');
+    b.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+// quick request chips -> WhatsApp
+let pick='';
+document.querySelectorAll('#chips .chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('on'));
+  c.classList.add('on');pick=c.textContent;
+});
+document.getElementById('qgo').onclick=()=>{
+  const t=pick?`Hi Power Electrical, I need help with: ${pick}.`:'Hi Power Electrical, I’d like a quote please.';
+  open('https://wa.me/27747585244?text='+encodeURIComponent(t),'_blank');
+};
+
+// service rows preselect the form
+document.querySelectorAll('[data-svc]').forEach(a=>a.addEventListener('click',()=>{
+  const s=document.getElementById('sv');
+  [...s.options].forEach(o=>{if(o.text===a.dataset.svc)s.value=o.value||o.text});
+}));
+
+// contact form -> WhatsApp
+document.getElementById('cf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  const t=`New enquiry – Power Electrical\nName: ${v('nm')}\nPhone: ${v('ph')}\nService: ${v('sv')||'Not specified'}\nDetails: ${v('ms')||'-'}`;
+  open('https://wa.me/27747585244?text='+encodeURIComponent(t),'_blank');
+  document.getElementById('ok').style.display='block';
+  e.target.reset();
+});
+
+
+// electric arcs, sparks and click bursts (decorative)
+(()=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const cv=document.getElementById('arc'),cx=cv.getContext('2d');
+  let W,H,bolts=[],sparks=[],flashes=[],mx=-1,my=-1,last=0,lastSp=0;
+  const small=()=>innerWidth<720;
+  function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+  size();addEventListener('resize',size);
+  function jag(x1,y1,x2,y2,off,out){
+    if(off<2.5){out.push([x2,y2]);return}
+    const ax=(x1+x2)/2+(Math.random()-.5)*off,ay=(y1+y2)/2+(Math.random()-.5)*off;
+    jag(x1,y1,ax,ay,off/2,out);jag(ax,ay,x2,y2,off/2,out);
+  }
+  function path(x1,y1,x2,y2){const o=[[x1,y1]];jag(x1,y1,x2,y2,Math.hypot(x2-x1,y2-y1)*.38,o);return o}
+  function spawn(fx,fy,short){
+    let x1,y1,x2,y2;
+    if(fx!=null&&short){x1=fx;y1=fy;const a=Math.random()*6.28,l=70+Math.random()*130;x2=fx+Math.cos(a)*l;y2=fy+Math.sin(a)*l}
+    else if(fx!=null){x1=Math.random()<.5?0:W;y1=Math.random()*H*.5;x2=fx;y2=fy}
+    else{x1=Math.random()*W;y1=-10;x2=x1+(Math.random()-.5)*W*.5;y2=H*(.4+Math.random()*.5)}
+    const main=path(x1,y1,x2,y2),br=[],nb=short?1:3+(Math.random()*3|0);
+    for(let i=0;i<nb;i++){
+      const k=main[(main.length*(.2+Math.random()*.6))|0],dir=Math.random()<.5?-1:1;
+      br.push(path(k[0],k[1],k[0]+dir*(60+Math.random()*180),k[1]+50+Math.random()*170));
+    }
+    const now=performance.now();
+    bolts.push({main,br,born:now,life:(short?350:800)+Math.random()*400,short});
+    flashes.push({x:x2,y:y2,born:now,life:short?300:550,r:short?90:300,big:!short});
+    for(let i=0;i<(short?5:12);i++)sparks.push({x:x2,y:y2,vx:(Math.random()-.5)*5,vy:-Math.random()*3.5,life:500+Math.random()*500,born:now});
+  }
+  function line(pts,w,col){
+    cx.beginPath();pts.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));
+    cx.lineWidth=w;cx.strokeStyle=col;cx.stroke();
+  }
+  function frame(t){
+    cx.clearRect(0,0,W,H);
+    if(t-last>(small()?3000:1500)+Math.random()*2000){last=t;spawn();if(!small()&&Math.random()<.4)setTimeout(spawn,140+Math.random()*120)}
+    bolts=bolts.filter(b=>t-b.born<b.life);flashes=flashes.filter(f=>t-f.born<f.life);sparks=sparks.filter(p=>t-p.born<p.life);
+    cx.lineJoin='round';cx.lineCap='round';
+    for(const f of flashes){
+      const k=1-(t-f.born)/f.life,g=cx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r);
+      g.addColorStop(0,`rgba(239,224,180,${.28*k*k})`);g.addColorStop(1,'rgba(239,224,180,0)');
+      cx.fillStyle=g;cx.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2);
+      if(f.big&&k>.7){cx.fillStyle=`rgba(217,189,124,${.05*(k-.7)/.3})`;cx.fillRect(0,0,W,H)}
+    }
+    for(const b of bolts){
+      const k=(t-b.born)/b.life,fl=Math.random()<.2?.4:1,a=Math.max(0,(1-k)*(1-k))*fl;
+      cx.shadowColor='rgba(217,189,124,1)';cx.shadowBlur=22;
+      line(b.main,3,`rgba(217,189,124,${a*.55})`);b.br.forEach(q=>line(q,1.8,`rgba(217,189,124,${a*.4})`));
+      cx.shadowBlur=0;
+      line(b.main,1.3,`rgba(255,250,235,${a*.95})`);b.br.forEach(q=>line(q,.8,`rgba(255,250,235,${a*.6})`));
+    }
+    for(const p of sparks){
+      const k=1-(t-p.born)/p.life;p.vy+=.08;p.x+=p.vx;p.y+=p.vy;
+      cx.fillStyle=`rgba(255,226,150,${k})`;cx.fillRect(p.x,p.y,2,2);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  let still=null;
+  addEventListener('pointermove',e=>{
+    mx=e.clientX;my=e.clientY;
+    if(small())return;
+    const n=performance.now();
+    if(n-lastSp>45){lastSp=n;for(let i=0;i<2;i++)sparks.push({x:mx,y:my,vx:(Math.random()-.5)*2.2,vy:(Math.random()-.8)*2,life:350+Math.random()*350,born:n})}
+    clearTimeout(still);still=setTimeout(()=>{if(scrollY<innerHeight*.9)spawn(mx,my)},700);
+  },{passive:true});
+  addEventListener('pointerdown',e=>{for(let i=0;i<(small()?2:3);i++)setTimeout(()=>spawn(e.clientX,e.clientY,true),i*70)},{passive:true});
+})();
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
